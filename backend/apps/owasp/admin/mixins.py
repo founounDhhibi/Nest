@@ -9,7 +9,7 @@ from django.utils.safestring import mark_safe
 from apps.owasp.admin.widgets import ChannelIdWidget
 from apps.owasp.models.entity_channel import EntityChannel
 from apps.owasp.models.entity_member import EntityMember
-from apps.slack.models.conversation import Conversation
+
 
 
 class BaseOwaspAdminMixin:
@@ -108,6 +108,7 @@ class EntityChannelInline(GenericTabularInline):
             Field: The customized form field.
 
         """
+        from apps.slack.models.conversation import Conversation
         if db_field.name == "channel_id":
             kwargs["widget"] = ChannelIdWidget()
         elif db_field.name == "channel_type":
